@@ -1,0 +1,30 @@
+name: 3D Profile Contribution Graph
+
+on:
+  schedule: # Runs once a day
+    - cron: "0 0 * * *"
+  workflow_dispatch: # Allows manual runs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Generate 3D profile contribution graph
+    steps:
+      - uses: actions/checkout@v3
+      - uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: lakshya-8000cr
+          SETTINGS: >
+            {
+              "output": "profile-black-green-animate.svg",
+              "theme": "black-green",
+              "animated": true
+            }
+      - name: Commit & Push
+        run: |
+          git config --global user.name "Lakshya Chauhan"
+          git config --global user.email "you@example.com"
+          git add .
+          git commit -m "generated"
+          git push
